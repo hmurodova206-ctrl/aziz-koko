@@ -1,0 +1,377 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Jo'rayevlar oilasi</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Philosopher:wght@400;700&family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: Rishton sopol rangidagi bosh qism + tor ustunli bo'limlar; atlas naqshi faqat ajratgich va albom kartalarida */
+:root{
+  --bg:#f5f7fb; --surface:#ffffff; --fg:#17223b; --muted:#5a6684; --line:#dbe1ee;
+  --cobalt:#1f4fa8; --cobalt-deep:#123576; --turq:#1f9aa0; --saffron:#d99a1e; --pom:#b8324a;
+  --hero-fg:#f4f7ff;
+  --f-display:"Philosopher", Georgia, "Times New Roman", serif;
+  --f-body:"Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0e1424; --surface:#161f35; --fg:#e7ecf8; --muted:#9aa6c4; --line:#27324d;
+  --cobalt:#6f9bf0; --cobalt-deep:#132a5c; --turq:#4cc3c8; --saffron:#f0b648; --pom:#e3677d; --hero-fg:#f4f7ff; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1424; --surface:#161f35; --fg:#e7ecf8; --muted:#9aa6c4; --line:#27324d;
+  --cobalt:#6f9bf0; --cobalt-deep:#132a5c; --turq:#4cc3c8; --saffron:#f0b648; --pom:#e3677d; --hero-fg:#f4f7ff; color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.65}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.15;margin:0}
+h2{font-size:clamp(1.8rem,4vw,2.5rem)}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--saffron);outline-offset:3px;border-radius:4px}
+.eyebrow{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--turq)}
+
+/* Hero */
+.hero{background:var(--cobalt-deep);color:var(--hero-fg);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:14px;background:repeating-linear-gradient(90deg,var(--saffron) 0 18px,var(--turq) 18px 30px,var(--pom) 30px 42px,#f4f7ff 42px 48px)}
+nav{display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between;align-items:center;padding-block:18px}
+nav .brand{font-family:var(--f-display);font-weight:700;font-size:1.15rem;text-decoration:none}
+nav ul{display:flex;flex-wrap:wrap;gap:4px 18px;list-style:none;margin:0;padding:0;font-size:.92rem}
+nav ul a{text-decoration:none;opacity:.85}
+nav ul a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.hero-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:32px;align-items:center;padding-block:40px 72px}
+.hero-grid > *{min-width:0}
+.hero h1{font-size:clamp(2.6rem,7vw,4.8rem);letter-spacing:-.01em}
+.hero .lead{font-size:1.15rem;max-width:34ch;margin-top:16px;opacity:.9}
+.facts{display:flex;flex-wrap:wrap;gap:28px;margin-top:32px}
+.facts div{display:flex;flex-direction:column}
+.facts b{font-family:var(--f-display);font-size:2rem;color:var(--saffron);font-variant-numeric:tabular-nums;line-height:1}
+.facts span{font-size:.85rem;opacity:.8;margin-top:4px}
+#rosette{width:100%;max-width:380px;aspect-ratio:1;justify-self:center}
+#rosette svg{width:100%;height:100%;animation:spin 120s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+section{padding-block:72px}
+.sec-head{display:flex;flex-direction:column;gap:8px;margin-bottom:32px;max-width:640px}
+.sec-head p{color:var(--muted)}
+
+/* About */
+.about{display:grid;grid-template-columns:1.2fr 1fr;gap:40px}
+.about > *{min-width:0}
+.about .story p + p{margin-top:14px}
+.story p{max-width:62ch}
+.traditions{display:flex;flex-direction:column;gap:14px}
+.trad{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.trad .ic{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-display);font-weight:700;color:#fff}
+.trad h3{font-size:1.1rem}
+.trad p{color:var(--muted);font-size:.93rem}
+
+/* Members */
+.members{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.member{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:6px}
+.avatar{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-display);font-size:1.4rem;font-weight:700;color:#fff;margin-bottom:8px}
+.member h3{font-size:1.15rem}
+.member .role{font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--cobalt)}
+.member .meta{font-size:.9rem;color:var(--muted)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.filters button{font:inherit;font-size:.9rem;padding:7px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--cobalt);border-color:var(--cobalt);color:var(--bg)}
+
+/* Tree */
+.tree-box{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:32px 16px}
+.tree{min-width:760px;display:flex;flex-direction:column;align-items:center;gap:0}
+.gen{display:flex;justify-content:center;gap:28px;position:relative}
+.node{background:var(--bg);border:1.5px solid var(--cobalt);border-radius:10px;padding:8px 14px;text-align:center;font-size:.9rem;min-width:120px}
+.node b{display:block;font-family:var(--f-display);font-size:1rem}
+.node small{color:var(--muted);font-variant-numeric:tabular-nums}
+.couple{display:flex;gap:6px;align-items:center}
+.couple .heart{color:var(--pom);font-weight:700}
+.branch{display:flex;flex-direction:column;align-items:center;gap:0}
+.vline{width:2px;height:24px;background:var(--line)}
+.kids{display:flex;gap:18px;position:relative;padding-top:24px}
+.kids::before{content:"";position:absolute;top:0;left:var(--l,10%);right:var(--r,10%);height:2px;background:var(--line)}
+.kids > .branch{position:relative}
+.kids > .branch::before{content:"";position:absolute;top:-24px;left:50%;width:2px;height:24px;background:var(--line)}
+.gen-label{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--turq);font-weight:700;margin-bottom:10px}
+
+/* Dates */
+.dates{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.date{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px}
+.date .cal{border-radius:10px;overflow:hidden;text-align:center;border:1px solid var(--line)}
+.date .cal .m{background:var(--pom);color:#fff;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:2px 0}
+.date .cal .d{font-family:var(--f-display);font-size:1.6rem;font-weight:700;padding:2px 0;font-variant-numeric:tabular-nums}
+.date h3{font-size:1.02rem;font-family:var(--f-body);font-weight:700}
+.date p{font-size:.88rem;color:var(--muted)}
+.date .left{font-weight:700;color:var(--cobalt)}
+.date.soon{border-color:var(--saffron);box-shadow:0 0 0 2px color-mix(in srgb,var(--saffron) 30%,transparent)}
+
+/* Gallery */
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.album{border-radius:14px;overflow:hidden;background:var(--surface);border:1px solid var(--line)}
+.album canvas{display:block;width:100%;aspect-ratio:4/3;max-width:100%}
+.album .cap{padding:12px 14px}
+.album .cap b{display:block}
+.album .cap span{font-size:.85rem;color:var(--muted)}
+
+footer{background:var(--cobalt-deep);color:var(--hero-fg);padding-block:40px;margin-top:24px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+footer blockquote{margin:0;font-family:var(--f-display);font-size:1.4rem}
+footer small{opacity:.75}
+
+.note{background:color-mix(in srgb,var(--saffron) 16%,var(--surface));border:1px dashed var(--saffron);border-radius:10px;padding:10px 14px;font-size:.9rem;margin-top:24px}
+
+@media (max-width:820px){
+  .hero-grid,.about{grid-template-columns:1fr}
+  #rosette{max-width:240px;grid-row:1}
+  .gallery{grid-template-columns:1fr 1fr}
+}
+@media (max-width:480px){.gallery{grid-template-columns:1fr}section{padding-block:52px}}
+</style>
+
+<header class="hero" id="bosh">
+  <div class="wrap">
+    <nav aria-label="Asosiy menyu">
+      <a class="brand" href="#bosh">Jo'rayevlar</a>
+      <ul>
+        <li><a href="#oila">Oila haqida</a></li>
+        <li><a href="#azolar">A'zolar</a></li>
+        <li><a href="#shajara">Shajara</a></li>
+        <li><a href="#sanalar">Sanalar</a></li>
+        <li><a href="#xotiralar">Xotiralar</a></li>
+      </ul>
+    </nav>
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow" style="color:var(--saffron)">Bir dasturxon atrofida</p>
+        <h1>Jo'rayevlar oilasi</h1>
+        <p class="lead">Uch avlod, bitta xonadon. Bobomiz ekkan o'rik daraxti hamon hovlimizda meva beradi.</p>
+        <div class="facts">
+          <div><b>3</b><span>avlod</span></div>
+          <div><b id="countMembers">10</b><span>oila a'zosi</span></div>
+          <div><b id="years">57</b><span>yillik oila</span></div>
+        </div>
+      </div>
+      <div id="rosette" aria-hidden="true"></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="oila">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Oila haqida</p>
+        <h2>Bizning hikoyamiz</h2>
+      </div>
+      <div class="about">
+        <div class="story">
+          <p>Jo'rayevlar oilasi 1969-yilda Abdulla bobo va Mavluda buvining to'yi bilan boshlangan. Ular yosh oilani kichik bir hovlida qurishgan, bugun esa o'sha hovlida farzandlar, kelinlar va nevaralar birga yig'iladi.</p>
+          <p>Bobomiz umrini maktabda o'qituvchilik qilib o'tkazgan, buvimiz esa butun mahallaga atalgan palovi bilan tanilgan. Ulardan bizga mehnatsevarlik, mehmondo'stlik va bir-birimizga suyanish odati meros bo'lib qolgan.</p>
+          <p>Bu sayt oilamiz xotiralarini, muhim sanalarini va shajarasini bir joyda saqlash uchun yaratildi, toki nevaralarimiz ham o'z ildizlarini bilsin.</p>
+        </div>
+        <div class="traditions">
+          <div class="trad"><div class="ic" style="background:var(--turq)">N</div><div><h3>Navro'z sumalagi</h3><p>Har bahorda butun oila tun bo'yi qozon boshida navbat bilan sumalak kovlaydi.</p></div></div>
+          <div class="trad"><div class="ic" style="background:var(--saffron)">J</div><div><h3>Juma oshi</h3><p>Har juma kuni katta hovlida palov damlanadi, uzoqdagilar ham imkon qadar keladi.</p></div></div>
+          <div class="trad"><div class="ic" style="background:var(--pom)">A</div><div><h3>Anor bayrami</h3><p>Kuzda bobomiz ekkan anor daraxti hosilini nevaralar birga teradi.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="azolar" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Oila a'zolari</p>
+        <h2>Biz kimmiz</h2>
+      </div>
+      <div class="filters" role="group" aria-label="Avlod bo'yicha saralash">
+        <button id="f-all" data-g="all" aria-pressed="true">Hammasi</button>
+        <button id="f-1" data-g="1" aria-pressed="false">1-avlod</button>
+        <button id="f-2" data-g="2" aria-pressed="false">2-avlod</button>
+        <button id="f-3" data-g="3" aria-pressed="false">3-avlod</button>
+      </div>
+      <div class="members" id="members"></div>
+      <p class="note">Ism va sanalar hozircha namuna sifatida kiritilgan. Haqiqiy ma'lumotlarni yuborsangiz, almashtirib qo'yaman.</p>
+    </div>
+  </section>
+
+  <section id="shajara" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Shajara</p>
+        <h2>Oila daraxti</h2>
+        <p>Bobo va buvidan boshlab nevaralargacha. Telefonda yon tomonga suring.</p>
+      </div>
+      <div class="tree-box"><div class="tree" id="tree"></div></div>
+    </div>
+  </section>
+
+  <section id="sanalar" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Muhim sanalar</p>
+        <h2>Tug'ilgan kunlar va yubileylar</h2>
+        <p>Eng yaqin sana birinchi turadi, qolgan kunlar avtomatik hisoblanadi.</p>
+      </div>
+      <div class="dates" id="dates"></div>
+    </div>
+  </section>
+
+  <section id="xotiralar" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Xotiralar</p>
+        <h2>Oilaviy albom</h2>
+        <p>Har bir albom uchun suratlarni yuborsangiz, shu yerga joylashtiriladi.</p>
+      </div>
+      <div class="gallery" id="gallery"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <blockquote>Ota-ona rozi, Xudo rozi.</blockquote>
+    <small>Jo'rayevlar oilasi · 1969-yildan beri</small>
+  </div>
+</footer>
+
+<script>
+const C = {cobalt:"var(--cobalt)", turq:"var(--turq)", saffron:"var(--saffron)", pom:"var(--pom)"};
+const members = [
+  {name:"Abdulla Jo'rayev", role:"Bobomiz", g:1, born:"1945-03-12", note:"Faxriy o'qituvchi", c:C.cobalt},
+  {name:"Mavluda Jo'rayeva", role:"Buvimiz", g:1, born:"1949-08-21", note:"Oila beshigi", c:C.pom},
+  {name:"Bahodir Jo'rayev", role:"To'ng'ich o'g'il", g:2, born:"1971-05-04", note:"Muhandis", c:C.turq},
+  {name:"Dilnoza Jo'rayeva", role:"Kelin", g:2, born:"1975-11-17", note:"Shifokor", c:C.saffron},
+  {name:"Sherzod Jo'rayev", role:"Kenja o'g'il", g:2, born:"1978-01-30", note:"Tadbirkor", c:C.cobalt},
+  {name:"Nodira Karimova", role:"Qiz", g:2, born:"1982-12-09", note:"Ustoz", c:C.pom},
+  {name:"Jasur Jo'rayev", role:"Nevara", g:3, born:"1998-07-15", note:"Talaba", c:C.turq},
+  {name:"Madina Jo'rayeva", role:"Nevara", g:3, born:"2003-12-24", note:"Rassom", c:C.saffron},
+  {name:"Otabek Jo'rayev", role:"Nevara", g:3, born:"2008-04-02", note:"Maktab o'quvchisi", c:C.cobalt},
+  {name:"Sevara Karimova", role:"Nevara", g:3, born:"2012-09-19", note:"Maktab o'quvchisi", c:C.pom},
+];
+const wedding = {title:"Bobo va buvining to'y kuni", date:"1969-10-05"};
+const OY = ["yanvar","fevral","mart","aprel","may","iyun","iyul","avgust","sentabr","oktabr","noyabr","dekabr"];
+
+document.getElementById("countMembers").textContent = members.length;
+document.getElementById("years").textContent = new Date().getFullYear() - 1969;
+
+const initials = n => n.split(" ").map(w=>w[0]).join("").slice(0,2);
+function renderMembers(g){
+  const box = document.getElementById("members");
+  box.innerHTML = members.filter(m=>g==="all"||String(m.g)===g).map(m=>`
+    <article class="member">
+      <div class="avatar" style="background:${m.c}">${initials(m.name)}</div>
+      <span class="role">${m.role}</span>
+      <h3>${m.name}</h3>
+      <span class="meta">${m.born.slice(0,4)}-yilda tug'ilgan · ${m.note}</span>
+    </article>`).join("");
+}
+document.querySelectorAll(".filters button").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll(".filters button").forEach(x=>x.setAttribute("aria-pressed", x===b));
+  renderMembers(b.dataset.g);
+}));
+renderMembers("all");
+
+// Shajara
+const node = (n,y)=>`<div class="node"><b>${n}</b><small>${y}</small></div>`;
+document.getElementById("tree").innerHTML = `
+  <div class="gen-label">1-avlod</div>
+  <div class="couple">${node("Abdulla","1945")}<span class="heart">♥</span>${node("Mavluda","1949")}</div>
+  <div class="vline"></div>
+  <div class="kids" style="--l:17%;--r:17%">
+    <div class="branch">
+      <div class="couple">${node("Bahodir","1971")}<span class="heart">♥</span>${node("Dilnoza","1975")}</div>
+      <div class="vline"></div>
+      <div class="kids" style="--l:16%;--r:16%">
+        <div class="branch">${node("Jasur","1998")}</div>
+        <div class="branch">${node("Madina","2003")}</div>
+      </div>
+    </div>
+    <div class="branch">
+      ${node("Sherzod","1978")}
+      <div class="vline"></div>
+      <div class="kids" style="--l:50%;--r:50%"><div class="branch">${node("Otabek","2008")}</div></div>
+    </div>
+    <div class="branch">
+      ${node("Nodira","1982")}
+      <div class="vline"></div>
+      <div class="kids" style="--l:50%;--r:50%"><div class="branch">${node("Sevara","2012")}</div></div>
+    </div>
+  </div>`;
+
+// Sanalar
+function nextOccurrence(iso){
+  const t = new Date(); t.setHours(0,0,0,0);
+  const [, m, d] = iso.split("-").map(Number);
+  let n = new Date(t.getFullYear(), m-1, d);
+  if (n < t) n = new Date(t.getFullYear()+1, m-1, d);
+  return {date:n, days:Math.round((n - t)/86400000)};
+}
+const events = members.map(m=>({title:m.name+" tug'ilgan kuni", iso:m.born, kind:"yosh"}))
+  .concat([{title:wedding.title, iso:wedding.date, kind:"yil"}]);
+const list = events.map(e=>{const o=nextOccurrence(e.iso); return {...e,...o, age:o.date.getFullYear()-Number(e.iso.slice(0,4))};})
+  .sort((a,b)=>a.days-b.days);
+document.getElementById("dates").innerHTML = list.map(e=>`
+  <div class="date${e.days<=30?" soon":""}">
+    <div class="cal"><div class="m">${OY[e.date.getMonth()].slice(0,3)}</div><div class="d">${e.date.getDate()}</div></div>
+    <div>
+      <h3>${e.title}</h3>
+      <p>${e.age} ${e.kind==="yosh"?"yoshga to'ladi":"yillik yubiley"} · <span class="left">${e.days===0?"bugun!":e.days+" kun qoldi"}</span></p>
+    </div>
+  </div>`).join("");
+
+// Rishton uslubidagi gul
+(function(){
+  const petals = 12, cx=200, cy=200; let s="";
+  for(let i=0;i<petals;i++){
+    const a=i*360/petals;
+    s+=`<g transform="rotate(${a} ${cx} ${cy})">
+      <path d="M200 200 C 180 140, 185 70, 200 30 C 215 70, 220 140, 200 200 Z" fill="#2a63c4" stroke="#f4f7ff" stroke-width="2"/>
+      <path d="M200 175 C 192 140, 194 100, 200 75 C 206 100, 208 140, 200 175 Z" fill="#1f9aa0"/>
+      <circle cx="200" cy="52" r="6" fill="#d99a1e"/>
+    </g>`;
+  }
+  for(let i=0;i<petals;i++){
+    const a=(i+.5)*360/petals;
+    s+=`<g transform="rotate(${a} ${cx} ${cy})"><path d="M200 200 C 190 160, 192 125, 200 105 C 208 125, 210 160, 200 200Z" fill="#b8324a" opacity=".9"/></g>`;
+  }
+  s+=`<circle cx="200" cy="200" r="44" fill="#123576" stroke="#d99a1e" stroke-width="4"/>
+      <circle cx="200" cy="200" r="28" fill="#f4f7ff"/><circle cx="200" cy="200" r="14" fill="#1f4fa8"/>`;
+  document.getElementById("rosette").innerHTML = `<svg viewBox="0 0 400 400">${s}</svg>`;
+})();
+
+// Albomlar: atlas (ikat) naqshli muqovalar
+const albums = [
+  {t:"Navro'z 2025", d:"Sumalak tuni, 24 surat", pal:["#1f4fa8","#d99a1e","#f4f7ff","#b8324a"]},
+  {t:"Jasurning to'yi", d:"2024-yil kuzi, 56 surat", pal:["#b8324a","#f0b648","#123576","#ffffff"]},
+  {t:"Bobomizning 80 yoshi", d:"2025-yil mart, 31 surat", pal:["#1f9aa0","#123576","#f4f7ff","#d99a1e"]},
+  {t:"Chimyon safari", d:"2023-yil yozi, 40 surat", pal:["#123576","#4cc3c8","#f4f7ff","#e3677d"]},
+  {t:"Juma oshlari", d:"Har haftalik, 18 surat", pal:["#d99a1e","#b8324a","#fff3d6","#123576"]},
+  {t:"Eski suratlar", d:"1969–1990, 62 surat", pal:["#5a4a3a","#c9a86a","#f1e6cf","#8a3b2e"]},
+];
+const gal = document.getElementById("gallery");
+gal.innerHTML = albums.map((a,i)=>`<figure class="album" style="margin:0"><canvas id="alb${i}" width="480" height="360" aria-hidden="true"></canvas><figcaption class="cap"><b>${a.t}</b><span>${a.d}</span></figcaption></figure>`).join("");
+albums.forEach((a,i)=>{
+  const cv=document.getElementById("alb"+i), x=cv.getContext("2d"), W=480,H=360, p=a.pal;
+  x.fillStyle=p[0]; x.fillRect(0,0,W,H);
+  const bw=80;
+  for(let col=-1; col<W/bw+1; col++){
+    const cxp=col*bw+bw/2;
+    for(let y=-60;y<H+60;y+=120){
+      const off=(col%2)*60;
+      [[46,p[1]],[30,p[2]],[14,p[3]]].forEach(([r,c])=>{
+        x.fillStyle=c; x.beginPath();
+        for(let k=0;k<=40;k++){ // tishli (atlas) diamond chekkasi
+          const t=k/40*Math.PI*2, jag=(k%2?0.86:1)+Math.sin(y+k)*0.03;
+          const px=cxp+Math.sin(t)*r*0.55*jag, py=y+off+Math.cos(t)*r*jag;
+          k?x.lineTo(px,py):x.moveTo(px,py);
+        }
+        x.fill();
+      });
+    }
+  }
+});
+</script>
+
+</body></html>
